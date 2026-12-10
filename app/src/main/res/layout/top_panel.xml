@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/topPanel"
+    android:layout_width="match_parent"
+    android:layout_height="118dp"
+    android:gravity="top"
+    android:orientation="horizontal"
+    android:paddingHorizontal="8dp"
+    android:paddingTop="8dp">
+
+    <FrameLayout
+        android:layout_width="0dp"
+        android:layout_height="62dp"
+        android:layout_weight="1">
+
+        <com.example.tamagochi_kr.SpriteImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="fitXY"
+            android:src="@drawable/top_panel_name"
+            android:tag="140,59,938,566" />
+
+        <TextView
+            android:id="@+id/tvChibiName"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:ellipsize="end"
+            android:fontFamily="serif"
+            android:gravity="center"
+            android:maxLines="1"
+            android:paddingHorizontal="12dp"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="0dp"
+        android:layout_height="62dp"
+        android:layout_marginHorizontal="6dp"
+        android:layout_weight="1.35">
+
+        <com.example.tamagochi_kr.SpriteImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="fitXY"
+            android:src="@drawable/top_panel_stat"
+            android:tag="12,72,1054,577" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingHorizontal="12dp">
+
+            <ProgressBar
+                android:id="@+id/pbHunger"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="10dp"
+                android:layout_marginVertical="3dp"
+                android:contentDescription="@string/satiety"
+                android:max="100"
+                android:progressDrawable="@drawable/progress_stat_bar" />
+
+            <ProgressBar
+                android:id="@+id/pbFun"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="10dp"
+                android:layout_marginVertical="3dp"
+                android:contentDescription="@string/leisure"
+                android:max="100"
+                android:progressDrawable="@drawable/progress_stat_bar" />
+
+            <ProgressBar
+                android:id="@+id/pbSleep"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="10dp"
+                android:layout_marginVertical="3dp"
+                android:contentDescription="@string/energy"
+                android:max="100"
+                android:progressDrawable="@drawable/progress_stat_bar" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="0.9"
+        android:gravity="top"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:id="@+id/btnCoinsArea"
+            android:layout_width="match_parent"
+            android:layout_height="29dp">
+
+            <com.example.tamagochi_kr.SpriteImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="fitXY"
+                android:src="@drawable/top_panel_money"
+                android:tag="89,59,986,296" />
+
+            <TextView
+                android:id="@+id/tvCoinsCount"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="end|center_vertical"
+                android:paddingEnd="9dp"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/btnCrystalsArea"
+            android:layout_marginTop="4dp"
+            android:layout_width="match_parent"
+            android:layout_height="29dp">
+
+            <com.example.tamagochi_kr.SpriteImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="fitXY"
+                android:src="@drawable/top_panel_grant"
+                android:tag="89,59,986,296" />
+
+            <TextView
+                android:id="@+id/tvCrystalsCount"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="end|center_vertical"
+                android:paddingEnd="9dp"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/btnChatArea"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:gravity="end|center_vertical"
+            android:paddingEnd="9dp"
+            android:text="@string/pet_chat"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </LinearLayout>
+</LinearLayout>

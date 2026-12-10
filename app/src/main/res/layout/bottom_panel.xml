@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/bottomPanel"
+    android:layout_width="match_parent"
+    android:layout_height="126dp">
+
+    <com.example.tamagochi_kr.SpriteImageView
+        android:id="@+id/btnMap"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="top|end"
+        android:layout_marginEnd="14dp"
+        android:contentDescription="@string/map_title"
+        android:src="@drawable/map_panel"
+        android:tag="65,14,562,511" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="76dp"
+        android:layout_gravity="bottom"
+        android:orientation="horizontal"
+        android:paddingHorizontal="10dp">
+
+        <FrameLayout
+            android:id="@+id/btnTab1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/kitchen_tab">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:src="@drawable/kitchen_panel" />
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="18dp"
+                android:layout_gravity="bottom|center_horizontal"
+                android:duplicateParentState="true"
+                android:importantForAccessibility="no"
+                android:src="@drawable/current_location" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/btnTab2"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/living_tab">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:src="@drawable/living_room_panel" />
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="18dp"
+                android:layout_gravity="bottom|center_horizontal"
+                android:duplicateParentState="true"
+                android:importantForAccessibility="no"
+                android:src="@drawable/current_location" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/btnTab3"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/bedroom_tab">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:src="@drawable/bedroom_panel" />
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="18dp"
+                android:layout_gravity="bottom|center_horizontal"
+                android:duplicateParentState="true"
+                android:importantForAccessibility="no"
+                android:src="@drawable/current_location" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/btnTab4"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/games_tab">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:src="@drawable/game_panel" />
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="18dp"
+                android:layout_gravity="bottom|center_horizontal"
+                android:duplicateParentState="true"
+                android:importantForAccessibility="no"
+                android:src="@drawable/current_location" />
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>

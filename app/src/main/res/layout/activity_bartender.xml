@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/bartenderScreen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#24131D"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="24dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/bartender_title"
+            android:textColor="#FFF4EB"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/bartenderTimer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/bartender_start_timer"
+            android:layout_marginTop="10dp"
+            android:textColor="#FFDA9D"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/bartenderOrder"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/bartender_ready"
+            android:layout_marginTop="18dp"
+            android:accessibilityLiveRegion="polite"
+            android:minHeight="54dp"
+            android:textColor="#FFF4EB"
+            android:textSize="20sp" />
+
+        <Button
+            android:id="@+id/bartenderTea"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/bartender_tea"
+            android:textAllCaps="false" />
+        <Button
+            android:id="@+id/bartenderLemonade"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/bartender_lemonade"
+            android:textAllCaps="false" />
+        <Button
+            android:id="@+id/bartenderCocoa"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/bartender_cocoa"
+            android:textAllCaps="false" />
+
+        <TextView
+            android:id="@+id/bartenderFeedback"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="30dp"
+            android:gravity="center"
+            android:accessibilityLiveRegion="polite"
+            android:textColor="#F4CEDF" />
+
+        <TextView
+            android:id="@+id/bartenderScore"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textColor="#FFDA9D"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/bartenderStart"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/bartender_start"
+            android:textAllCaps="false" />
+
+        <Button
+            android:id="@+id/bartenderBack"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/pairs_back"
+            android:textAllCaps="false" />
+    </LinearLayout>
+</ScrollView>
