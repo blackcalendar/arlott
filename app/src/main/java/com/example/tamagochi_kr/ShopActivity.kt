@@ -36,6 +36,20 @@ class ShopActivity : AppCompatActivity() {
         ViewCompat.requestApplyInsets(root)
 
         val costumes = intent.getBooleanExtra(EXTRA_COSTUMES, false)
+        if (costumes) {
+            root.addOnLayoutChangeListener { _, left, top, right, bottom, _, _, _, _ ->
+                val width = right - left - root.paddingLeft - root.paddingRight
+                val height = bottom - top - root.paddingTop - root.paddingBottom
+                val sceneWidth = minOf(width, height * 1080 / 1920)
+                val sceneHeight = sceneWidth * 1920 / 1080
+                if (scene.layoutParams.width != sceneWidth || scene.layoutParams.height != sceneHeight) {
+                    scene.updateLayoutParams<FrameLayout.LayoutParams> {
+                        this.width = sceneWidth
+                        this.height = sceneHeight
+                    }
+                }
+            }
+        }
         val title = if (costumes) R.string.costume_shop_title else R.string.food_shop_title
         setTitle(title)
         findViewById<TextView>(R.id.shopTitle).setText(title)
@@ -75,11 +89,18 @@ class ShopActivity : AppCompatActivity() {
         val pointer = findViewById<TextView>(R.id.shopPointer)
         val prizeLabel = findViewById<TextView>(R.id.shopPrize)
         for (control in listOf(wheel, spin, catalog, pointer, prizeLabel)) control.visibility = View.VISIBLE
-        place(wheel, 0.15f, 0.053f, 0.70f, 0.40f)
-        place(pointer, 0.45f, 0.068f, 0.10f, 0.06f)
+        place(wheel, 0.155f, 0.062f, 0.69f, 0.388f)
+        place(pointer, 0.45f, 0.063f, 0.10f, 0.045f)
         place(spin, 0.04f, 0.68f, 0.48f, 0.095f)
         place(catalog, 0.55f, 0.68f, 0.41f, 0.095f)
         place(prizeLabel, 0.08f, 0.79f, 0.84f, 0.085f)
+        for (button in listOf(spin, catalog)) {
+            button.backgroundTintList = null
+            ViewCompat.setBackgroundTintList(button, null)
+            button.setBackgroundResource(R.drawable.button_twist)
+            button.setTextColor(0xFF401124.toInt())
+            button.setPadding(0, 0, 0, 0)
+        }
         spin.text = getString(R.string.shop_spin, Market.SPIN_PRICE)
         catalog.setOnClickListener { openCatalog() }
         spin.setOnClickListener {
