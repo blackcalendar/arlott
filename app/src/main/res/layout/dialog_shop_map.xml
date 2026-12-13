@@ -21,24 +21,26 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="390dp"
+            android:layout_height="537dp"
+            android:background="@drawable/panel_for_game_and_chat"
             android:orientation="vertical"
             android:paddingHorizontal="24dp"
             android:paddingTop="150dp"
-            android:paddingBottom="32dp"
-            android:background="@drawable/panel_for_game_and_chat">
+            android:paddingBottom="32dp">
 
             <FrameLayout
                 android:id="@+id/openCostumeShop"
                 android:layout_width="match_parent"
                 android:layout_height="76dp"
                 android:layout_marginBottom="8dp"
-                android:foreground="?attr/selectableItemBackground"
+                android:contentDescription="@string/costume_shop_title"
                 android:focusable="true"
-                android:contentDescription="@string/costume_shop_title">
+                android:foreground="?attr/selectableItemBackground">
+                <!-- ВОТ СЮДА добавлен background -->
                 <com.example.tamagochi_kr.SpriteImageView
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="87dp"
+                    android:background="@android:color/transparent"
                     android:importantForAccessibility="no"
                     android:src="@drawable/shop_map"
                     android:tag="90,675,1000,955" />
@@ -49,12 +51,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="76dp"
                 android:layout_marginBottom="8dp"
-                android:foreground="?attr/selectableItemBackground"
+                android:contentDescription="@string/food_shop_title"
                 android:focusable="true"
-                android:contentDescription="@string/food_shop_title">
+                android:foreground="?attr/selectableItemBackground">
+
                 <com.example.tamagochi_kr.SpriteImageView
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="92dp"
                     android:importantForAccessibility="no"
                     android:src="@drawable/shop_map"
                     android:tag="90,985,1000,1265" />

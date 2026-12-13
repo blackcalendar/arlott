@@ -74,9 +74,10 @@ abstract class PetActivity : AppCompatActivity() {
     private fun openMap() {
         val content = layoutInflater.inflate(R.layout.dialog_shop_map, null)
         val dialog = AlertDialog.Builder(this)
-            .setTitle(R.string.map_title)
             .setView(content)
             .show()
+
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
 
         for ((target, costumes) in listOf(R.id.openCostumeShop to true, R.id.openFoodShop to false)) {
             content.findViewById<View>(target).setOnClickListener {
