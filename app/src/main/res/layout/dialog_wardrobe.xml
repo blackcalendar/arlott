@@ -107,6 +107,13 @@
                         android:scaleType="fitCenter"
                         android:src="@drawable/wardrobe_arrow" />
                 </LinearLayout>
+                <Button
+                    android:id="@+id/wardrobeEquip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAllCaps="false"
+                    android:text="@string/wardrobe_equip" />
+
             </LinearLayout>
         </FrameLayout>
     </LinearLayout>

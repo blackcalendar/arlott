@@ -1,12 +1,11 @@
 package com.example.tamagochi_kr
 
-import android.content.res.ColorStateList
-import android.graphics.Color
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.View
-import android.widget.Button
+import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
@@ -17,7 +16,7 @@ import androidx.core.view.updatePadding
 class FindPairsActivity : AppCompatActivity() {
     private val store by lazy { PetStore(this) }
     private val handler = Handler(Looper.getMainLooper())
-    private lateinit var cards: List<Button>
+    private lateinit var cards: List<FrameLayout>
     private lateinit var symbols: IntArray
     private lateinit var matched: BooleanArray
     private lateinit var roundId: String
@@ -46,7 +45,7 @@ class FindPairsActivity : AppCompatActivity() {
         findViewById<View>(R.id.pairBack).setOnClickListener { finish() }
         findViewById<View>(R.id.pairReplay).setOnClickListener { startRound() }
 
-        if (savedInstanceState == null) {
+        if (savedInstanceState?.getIntArray("symbols")?.size != CARD_COUNT) {
             startRound()
         } else {
             symbols = checkNotNull(savedInstanceState.getIntArray("symbols"))
@@ -75,7 +74,7 @@ class FindPairsActivity : AppCompatActivity() {
         super.onDestroy()
     }
 
-    private fun createCards(board: LinearLayout): List<Button> = buildList {
+    private fun createCards(board: LinearLayout): List<FrameLayout> = buildList {
         repeat(CARD_COUNT / COLUMNS) { rowIndex ->
             val row = LinearLayout(this@FindPairsActivity)
             board.addView(row, LinearLayout.LayoutParams(
@@ -83,13 +82,19 @@ class FindPairsActivity : AppCompatActivity() {
             ))
             repeat(COLUMNS) { columnIndex ->
                 val position = rowIndex * COLUMNS + columnIndex
-                val card = Button(this@FindPairsActivity).apply {
-                    textSize = 26f
-                    setPadding(0, 0, 0, 0)
-                    minimumWidth = 0
+                val card = FrameLayout(this@FindPairsActivity).apply {
+                    isFocusable = true
+                    repeat(2) {
+                        addView(ImageView(context).apply {
+                            scaleType = ImageView.ScaleType.FIT_CENTER
+                            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                        }, FrameLayout.LayoutParams(
+                            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
+                        ))
+                    }
                     setOnClickListener { flip(position) }
                 }
-                val layout = LinearLayout.LayoutParams(0, dp(72), 1f)
+                val layout = LinearLayout.LayoutParams(0, dp(112), 1f)
                 layout.setMargins(dp(4), dp(3), dp(4), dp(3))
                 row.addView(card, layout)
                 add(card)
@@ -147,15 +152,16 @@ class FindPairsActivity : AppCompatActivity() {
                     getString(R.string.pairs_card_revealed, index + 1, face)
                 else -> getString(R.string.pairs_card_hidden, index + 1)
             }
-            val color = when {
-                matched[index] -> 0xFF31574A.toInt()
-                index == first || index == second -> 0xFF643A50.toInt()
-                else -> 0xFF442334.toInt()
+            val revealed = matched[index] || index == first || index == second
+            (card.getChildAt(0) as ImageView).setImageResource(
+                if (revealed) R.drawable.open_card else R.drawable.close_card
+            )
+            (card.getChildAt(1) as ImageView).apply {
+                setImageResource(FACES[symbols[index]])
+                visibility = if (revealed) View.VISIBLE else View.INVISIBLE
             }
-            card.text = if (matched[index] || index == first || index == second) face else "?"
             card.contentDescription = description
-            card.backgroundTintList = ColorStateList.valueOf(color)
-            card.setTextColor(Color.WHITE)
+            card.alpha = if (matched[index]) 0.75f else 1f
             card.isClickable = !matched[index] && index != first && second == NO_CARD
         }
     }
@@ -163,9 +169,10 @@ class FindPairsActivity : AppCompatActivity() {
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density + 0.5f).toInt()
 
     private companion object {
-        val SYMBOLS = listOf("✦", "♥", "♪", "☾", "◆", "✿")
-        const val CARD_COUNT = 12
-        const val COLUMNS = 4
+        val SYMBOLS = listOf("✦", "♥", "♪")
+        val FACES = listOf(R.drawable.pair_of_card1, R.drawable.pair_of_card2, R.drawable.pair_of_card3)
+        const val CARD_COUNT = 6
+        const val COLUMNS = 3
         const val NO_CARD = -1
         const val MISMATCH_MS = 850L
     }

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="22dp"
+        android:paddingTop="52dp"
+        android:paddingBottom="32dp"
+        android:background="@drawable/panel_for_game_and_chat">
+
+        <FrameLayout
+            android:id="@+id/openCostumeShop"
+            android:layout_width="match_parent"
+            android:layout_height="88dp"
+            android:layout_marginBottom="8dp"
+            android:foreground="?attr/selectableItemBackground"
+            android:focusable="true"
+            android:contentDescription="@string/costume_shop_title">
+            <com.example.tamagochi_kr.SpriteImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:src="@drawable/shop_map"
+                android:tag="90,675,1000,955" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/openFoodShop"
+            android:layout_width="match_parent"
+            android:layout_height="88dp"
+            android:layout_marginBottom="8dp"
+            android:foreground="?attr/selectableItemBackground"
+            android:focusable="true"
+            android:contentDescription="@string/food_shop_title">
+            <com.example.tamagochi_kr.SpriteImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:src="@drawable/shop_map"
+                android:tag="90,985,1000,1265" />
+        </FrameLayout>
+    </LinearLayout>
+</ScrollView>

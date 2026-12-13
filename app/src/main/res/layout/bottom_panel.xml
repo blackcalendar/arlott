@@ -31,6 +31,7 @@
             <ImageView
                 android:layout_width="match_parent"
                 android:layout_height="58dp"
+                android:layout_gravity="bottom"
                 android:importantForAccessibility="no"
                 android:scaleType="fitCenter"
                 android:src="@drawable/kitchen_panel" />
@@ -38,7 +39,7 @@
             <ImageView
                 android:layout_width="22dp"
                 android:layout_height="18dp"
-                android:layout_gravity="bottom|center_horizontal"
+                android:layout_gravity="top|center_horizontal"
                 android:duplicateParentState="true"
                 android:importantForAccessibility="no"
                 android:src="@drawable/current_location" />
@@ -54,6 +55,7 @@
             <ImageView
                 android:layout_width="match_parent"
                 android:layout_height="58dp"
+                android:layout_gravity="bottom"
                 android:importantForAccessibility="no"
                 android:scaleType="fitCenter"
                 android:src="@drawable/living_room_panel" />
@@ -61,7 +63,7 @@
             <ImageView
                 android:layout_width="22dp"
                 android:layout_height="18dp"
-                android:layout_gravity="bottom|center_horizontal"
+                android:layout_gravity="top|center_horizontal"
                 android:duplicateParentState="true"
                 android:importantForAccessibility="no"
                 android:src="@drawable/current_location" />
@@ -77,6 +79,7 @@
             <ImageView
                 android:layout_width="match_parent"
                 android:layout_height="58dp"
+                android:layout_gravity="bottom"
                 android:importantForAccessibility="no"
                 android:scaleType="fitCenter"
                 android:src="@drawable/bedroom_panel" />
@@ -84,7 +87,7 @@
             <ImageView
                 android:layout_width="22dp"
                 android:layout_height="18dp"
-                android:layout_gravity="bottom|center_horizontal"
+                android:layout_gravity="top|center_horizontal"
                 android:duplicateParentState="true"
                 android:importantForAccessibility="no"
                 android:src="@drawable/current_location" />
@@ -100,6 +103,7 @@
             <ImageView
                 android:layout_width="match_parent"
                 android:layout_height="58dp"
+                android:layout_gravity="bottom"
                 android:importantForAccessibility="no"
                 android:scaleType="fitCenter"
                 android:src="@drawable/game_panel" />
@@ -107,7 +111,7 @@
             <ImageView
                 android:layout_width="22dp"
                 android:layout_height="18dp"
-                android:layout_gravity="bottom|center_horizontal"
+                android:layout_gravity="top|center_horizontal"
                 android:duplicateParentState="true"
                 android:importantForAccessibility="no"
                 android:src="@drawable/current_location" />

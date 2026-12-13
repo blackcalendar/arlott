@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
+import android.widget.ImageView
 
 class KitchenActivity : PetActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -24,10 +25,18 @@ class KitchenActivity : PetActivity() {
 
     override fun renderPet(state: PetState) {
         super.renderPet(state)
+        val food = MarketFood.entries.firstOrNull { state.foodStock[it.ordinal] > 0 }
+        val icon = findViewById<ImageView>(R.id.nextFood)
+        icon.visibility = if (food == null) View.GONE else View.VISIBLE
+        if (food != null) {
+            icon.setImageResource(food.image)
+            icon.contentDescription = getString(food.title)
+        }
         val label = when {
             state.sleeping -> getString(R.string.pet_is_sleeping)
             state.meals == 0 -> getString(R.string.no_meals)
             state.satiety == 100 -> getString(R.string.pet_is_full, state.meals)
+            food != null -> getString(R.string.feed_bought_food, getString(food.title), state.meals)
             else -> getString(R.string.feed_pet, state.meals)
         }
         val canFeed = !state.sleeping && state.meals > 0 && state.satiety < 100

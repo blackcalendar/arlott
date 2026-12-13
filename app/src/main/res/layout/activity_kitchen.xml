@@ -80,6 +80,15 @@
         android:scaleType="fitCenter"
         android:src="@drawable/plates" />
 
+    <ImageView
+        android:id="@+id/nextFood"
+        android:layout_width="76dp"
+        android:layout_height="76dp"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="162dp"
+        android:scaleType="fitCenter"
+        android:visibility="gone" />
+
     <Button
         android:id="@+id/btnFeed"
         android:layout_width="wrap_content"

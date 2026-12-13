@@ -20,7 +20,12 @@ data class PetState(
     val bartenderServed: Int,
     val concert: ConcertState,
     val updatedAt: Long,
-    val energyUpdatedAt: Long = updatedAt
+    val energyUpdatedAt: Long = updatedAt,
+    val foodStock: List<Int> = MarketFood.entries.map { 0 },
+    val purchasedOutfits: Set<String> = emptySet(),
+    val chatHistory: String = "",
+    val chatGreetingKey: String = "",
+    val chatTurn: Int = 0
 ) {
     fun at(now: Long): PetState {
         val needsStart = minOf(now, updatedAt)
@@ -57,11 +62,75 @@ class PetStore(context: Context) {
 
     fun namePet(name: String): PetState = update { it.copy(name = name) }
 
-    fun equipOutfit(outfit: PetOutfit): PetState = update { it.copy(outfit = outfit) }
+    fun availableOutfits(state: PetState): List<PetOutfit> = PetOutfit.entries.filter {
+        it !in Market.costumePrices || it.storageId in state.purchasedOutfits
+    }
 
-    fun feed(): PetState = update {
-        if (it.meals == 0 || it.satiety == 100 || it.sleeping) it
-        else it.copy(satiety = (it.satiety + 20).coerceAtMost(100), meals = it.meals - 1)
+    fun equipOutfit(outfit: PetOutfit): PetState = update {
+        if (outfit in availableOutfits(it)) it.copy(outfit = outfit) else it
+    }
+
+    fun buyFood(food: MarketFood): Boolean {
+        var purchased = false
+        update { state ->
+            val balance = if (food.costsGrants) state.grants else state.coins
+            if (balance < food.price || state.meals == Int.MAX_VALUE) return@update state
+            purchased = true
+            val stock = state.foodStock.toMutableList()
+            stock[food.ordinal]++
+            state.copy(
+                coins = state.coins - if (food.costsGrants) 0 else food.price,
+                grants = state.grants - if (food.costsGrants) food.price else 0,
+                meals = state.meals + 1,
+                foodStock = stock
+            )
+        }
+        return purchased
+    }
+
+    fun buyOutfit(outfit: PetOutfit): Boolean {
+        val price = Market.costumePrices[outfit] ?: return false
+        var purchased = false
+        update { state ->
+            if (outfit.storageId in state.purchasedOutfits || state.grants < price) return@update state
+            purchased = true
+            state.copy(grants = state.grants - price, purchasedOutfits = state.purchasedOutfits + outfit.storageId)
+        }
+        return purchased
+    }
+
+    data class Spin(val prize: Market.Prize, val outfit: PetOutfit? = null)
+
+    fun spinWheel(): Spin? {
+        var result: Spin? = null
+        update { state ->
+            if (state.grants < Market.SPIN_PRICE) return@update state
+            val prize = Market.drawPrize()
+            val outfit = if (prize == Market.Prize.COSTUME) {
+                Market.costumePrices.keys.filter { it.storageId !in state.purchasedOutfits }.randomOrNull()
+            } else null
+            result = Spin(prize, outfit)
+            val coinsReward = if (prize == Market.Prize.COINS || (prize == Market.Prize.COSTUME && outfit == null)) 50 else 0
+            val grantReward = if (prize == Market.Prize.GRANTS) 100 else 0
+            state.copy(
+                coins = (state.coins.toLong() + coinsReward).coerceAtMost(Int.MAX_VALUE.toLong()).toInt(),
+                grants = (state.grants.toLong() - Market.SPIN_PRICE + grantReward).coerceAtMost(Int.MAX_VALUE.toLong()).toInt(),
+                purchasedOutfits = if (outfit == null) state.purchasedOutfits else state.purchasedOutfits + outfit.storageId
+            )
+        }
+        return result
+    }
+
+    fun feed(): PetState = update { state ->
+        if (state.meals == 0 || state.satiety == 100 || state.sleeping) return@update state
+        val food = MarketFood.entries.firstOrNull { state.foodStock[it.ordinal] > 0 }
+        val stock = state.foodStock.toMutableList()
+        if (food != null) stock[food.ordinal]--
+        state.copy(
+            satiety = (state.satiety + (food?.satiety ?: 20)).coerceAtMost(100),
+            meals = state.meals - 1,
+            foodStock = stock
+        )
     }
 
     fun toggleSleep(): PetState {
@@ -69,16 +138,22 @@ class PetStore(context: Context) {
         return update(now) { it.copy(sleeping = !it.sleeping, energyUpdatedAt = now) }
     }
 
-    fun replyToChat(turn: Int, replyId: String): PetState = update { state ->
-        val reply = PetChat.turns.getOrNull(turn)?.replies?.find { it.id == replyId }
-        if (state.chatReplies.size == turn && reply != null) {
-            state.copy(
-                chatReplies = state.chatReplies + reply.id,
-                leisure = (state.leisure + reply.leisureBonus).coerceAtMost(100)
-            )
-        } else {
-            state
-        }
+    fun openChat(key: String, legacyHistory: String, greeting: String, prompt: String): PetState = update { state ->
+        if (state.chatGreetingKey == key) state
+        else state.copy(
+            chatHistory = listOf(state.chatHistory.ifEmpty { legacyHistory }, greeting, prompt)
+                .filter { it.isNotBlank() }.joinToString("\n\n"),
+            chatGreetingKey = key
+        )
+    }
+
+    fun answerChat(turn: Int, lines: List<String>, bonus: Int): PetState = update { state ->
+        if (state.chatTurn != turn) state
+        else state.copy(
+            chatHistory = (listOf(state.chatHistory) + lines).joinToString("\n\n"),
+            chatTurn = state.chatTurn + 1,
+            leisure = (state.leisure + bonus).coerceAtMost(100)
+        )
     }
 
     fun startPairRound(): String {
@@ -174,7 +249,12 @@ class PetStore(context: Context) {
                 grantProgressMs = saved.getLong("concertGrantProgressMs", 0L)
             ),
             updatedAt = updatedAt,
-            energyUpdatedAt = saved.getLong("energyUpdatedAt", updatedAt)
+            energyUpdatedAt = saved.getLong("energyUpdatedAt", updatedAt),
+            foodStock = MarketFood.entries.map { saved.getInt("food_" + it.name, 0) },
+            purchasedOutfits = saved.getStringSet("purchasedOutfits", emptySet()).orEmpty(),
+            chatHistory = saved.getString("chatHistory", "").orEmpty(),
+            chatGreetingKey = saved.getString("chatGreetingKey", "").orEmpty(),
+            chatTurn = saved.getInt("chatTurn", 0)
         )
         val updated = change(state.at(now))
         if (updated != state || !saved.contains("updatedAt")) {
@@ -198,6 +278,15 @@ class PetStore(context: Context) {
                 .putLong("concertGrantProgressMs", updated.concert.grantProgressMs)
                 .putLong("updatedAt", updated.updatedAt)
                 .putLong("energyUpdatedAt", updated.energyUpdatedAt)
+                .putStringSet("purchasedOutfits", updated.purchasedOutfits)
+                .putString("chatHistory", updated.chatHistory)
+                .putString("chatGreetingKey", updated.chatGreetingKey)
+                .putInt("chatTurn", updated.chatTurn)
+                .also { editor ->
+                    for (food in MarketFood.entries) {
+                        editor.putInt("food_" + food.name, updated.foodStock[food.ordinal])
+                    }
+                }
                 .apply()
         }
         return updated

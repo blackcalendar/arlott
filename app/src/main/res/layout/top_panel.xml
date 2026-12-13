@@ -144,16 +144,15 @@
                 android:textStyle="bold" />
         </FrameLayout>
 
-        <TextView
+        <ImageView
             android:id="@+id/btnChatArea"
-            android:layout_width="match_parent"
+            android:layout_width="48dp"
             android:layout_height="48dp"
-            android:gravity="end|center_vertical"
-            android:paddingEnd="9dp"
-            android:text="@string/pet_chat"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:visibility="gone" />
+            android:layout_gravity="end"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/pet_chat"
+            android:focusable="true"
+            android:padding="10dp"
+            android:src="@drawable/chat_icon" />
     </LinearLayout>
 </LinearLayout>

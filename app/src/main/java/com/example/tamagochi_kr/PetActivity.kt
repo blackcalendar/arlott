@@ -6,6 +6,9 @@ import android.os.Handler
 import android.os.Looper
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
+import android.widget.ScrollView
+import java.util.Calendar
 import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.TextView
@@ -47,10 +50,10 @@ abstract class PetActivity : AppCompatActivity() {
         findViewById<View>(R.id.btnMap).setOnClickListener { openMap() }
         val action = findViewById<View>(actionId)
         val actionMargin = (action.layoutParams as ViewGroup.MarginLayoutParams).bottomMargin
-        val spacing = (12 * resources.displayMetrics.density).toInt()
+        findViewById<View>(R.id.btnChatArea).setOnClickListener { showChat() }
         ViewCompat.setOnApplyWindowInsetsListener(panel) { _, insets ->
             val navigation = insets.getInsets(WindowInsetsCompat.Type.navigationBars())
-            val offset = navigation.bottom + spacing
+            val offset = navigation.bottom
             val statusBar = insets.getInsets(WindowInsetsCompat.Type.statusBars())
             top.updateLayoutParams<ViewGroup.MarginLayoutParams> { topMargin = statusBar.top }
             panel.updateLayoutParams<ViewGroup.MarginLayoutParams> { bottomMargin = offset }
@@ -69,17 +72,84 @@ abstract class PetActivity : AppCompatActivity() {
     }
 
     private fun openMap() {
-        val rooms = listOf(
-            R.string.kitchen_tab to R.id.btnTab1,
-            R.string.living_tab to R.id.btnTab2,
-            R.string.bedroom_tab to R.id.btnTab3
-        )
-        AlertDialog.Builder(this)
+        val content = layoutInflater.inflate(R.layout.dialog_shop_map, null)
+        val dialog = AlertDialog.Builder(this)
             .setTitle(R.string.map_title)
-            .setItems(rooms.map { getString(it.first) }.toTypedArray()) { _, index ->
-                findViewById<View>(rooms[index].second).performClick()
-            }
+            .setView(content)
             .show()
+
+        for ((target, costumes) in listOf(R.id.openCostumeShop to true, R.id.openFoodShop to false)) {
+            content.findViewById<View>(target).setOnClickListener {
+                dialog.dismiss()
+                startActivity(Intent(this, ShopActivity::class.java)
+                    .putExtra(ShopActivity.EXTRA_COSTUMES, costumes))
+            }
+        }
+    }
+
+    private fun showChat() {
+        val content = layoutInflater.inflate(R.layout.dialog_pet_chat, null)
+        val history = content.findViewById<TextView>(R.id.chatHistory)
+        val scroll = content.findViewById<ScrollView>(R.id.chatScroll)
+        val status = content.findViewById<TextView>(R.id.chatStatus)
+        val buttons = listOf(
+            content.findViewById<Button>(R.id.chatReplyFirst),
+            content.findViewById<Button>(R.id.chatReplySecond)
+        )
+        val initial = petStore.current()
+        val pet = initial.name ?: "Арллотт"
+        fun line(speaker: String, message: Int) = getString(R.string.chat_line, speaker, getString(message))
+
+        val now = Calendar.getInstance()
+        val greeting = when (now.get(Calendar.HOUR_OF_DAY)) {
+            in 5..10 -> R.string.chat_morning
+            in 11..16 -> R.string.chat_day
+            in 17..22 -> R.string.chat_evening
+            else -> R.string.chat_night
+        }
+        val period = when (greeting) {
+            R.string.chat_morning -> "morning"
+            R.string.chat_day -> "day"
+            R.string.chat_evening -> "evening"
+            else -> "night"
+        }
+        val key = "${now.get(Calendar.YEAR)}-${now.get(Calendar.DAY_OF_YEAR)}-$period"
+        val player = getString(R.string.chat_player)
+        val legacy = PetChat.turns.mapIndexedNotNull { index, turn ->
+            val reply = turn.replies.firstOrNull { it.id == initial.chatReplies.getOrNull(index) }
+                ?: return@mapIndexedNotNull null
+            listOf(line(pet, turn.prompt), line(player, reply.text), line(pet, reply.reaction))
+                .joinToString("\n\n")
+        }.joinToString("\n\n")
+
+        lateinit var render: (PetState) -> Unit
+        render = { state ->
+            history.text = state.chatHistory
+            status.text = getString(R.string.chat_leisure, state.leisure)
+            val turn = PetChat.question(state.chatTurn)
+            buttons.zip(turn.replies).forEach { (button, reply) ->
+                button.setText(reply.text)
+                button.setOnClickListener {
+                    val updated = petStore.answerChat(
+                        state.chatTurn,
+                        listOf(
+                            line(player, reply.text), line(pet, reply.reaction),
+                            line(pet, PetChat.question(state.chatTurn + 1).prompt)
+                        ),
+                        reply.leisureBonus
+                    )
+                    renderPet(updated)
+                    render(updated)
+                }
+            }
+            scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
+        }
+        AlertDialog.Builder(this)
+            .setTitle(R.string.pet_chat)
+            .setView(content)
+            .setPositiveButton(android.R.string.ok, null)
+            .show()
+        render(petStore.openChat(key, legacy, line(pet, greeting), line(pet, PetChat.question(initial.chatTurn).prompt)))
     }
 
     protected fun openLeisure() {
@@ -114,6 +184,12 @@ abstract class PetActivity : AppCompatActivity() {
             renderedOutfit = state.outfit
         }
         sleeping = state.sleeping
+        for (control in listOf(R.id.btnTab1, R.id.btnTab2, R.id.btnTab3, R.id.btnTab4, R.id.btnMap)) {
+            findViewById<View>(control).apply {
+                isEnabled = !sleeping
+                alpha = if (sleeping) 0.60f else 1f
+            }
+        }
         renderEyes()
         findViewById<TextView>(R.id.tvChibiName).text = state.name ?: "Арллотт"
         findViewById<TextView>(R.id.tvCoinsCount).text = state.coins.toString()
